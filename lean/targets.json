@@ -24,6 +24,30 @@
           "value": "佩尔数平方所定义的指数级数，其系数的模 5 剩余可以直接从下标的五进制数字读出。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero belongs to the residue-one branch because its digits contain no 2 and the zero-constant exponent gives a(0)=1. Index 2 belongs to the residue-zero branch, matching the displayed coefficient 5.",
+        "correspondence": {
+          "conclusion": "For every index, an integral representative of the defined coefficient exists and reduces to 0 when a base-five digit 2 is present and 1 when it is absent.",
+          "correspondence": "The ordinary rational coefficient is read in the 5-adic field. The canonical reduction on an integral coefficient agrees with ordinary reduction on embedded integers. The Lean existential and conditional preserve the integrality obligation and both distinct residues.",
+          "definitions": "The half-companion Pell sequence has initial values 1, 1 and satisfies the displayed order-two recurrence. The ordinary generating series uses its squares divided by positive indices inside the formal exponential over the 5-adic field.",
+          "hypotheses": "The index is any natural number. The zero constant term is built into the exponent, and the field, integral ring and reduction are fixed at prime 5. No integrality premise occurs in the target.",
+          "reviewer": "site-review-iuc_GbBVU8x-V5TMHnc5sMUupUJGu1M0k6Z5R4WR0aA",
+          "scope": "The target is the first COMMENTS conjecture in its frozen 5-adic reading. EXAMPLE’s decimal last-digit assertion requires additional integer and parity information and is recorded separately. Its leading-digit block is a dependent observation.",
+          "source_statement": "OEIS A204061 first COMMENTS paragraph states residue 1 exactly when digit 2 is absent in base five and residue 0 otherwise. NAME, OFFSET, EXAMPLE and the first PARI definition fix the sequence and its indexing."
+        },
+        "dependencies": "The target uses Mathlib formal power series, Padic and PadicInt at 5, the canonical residue map and Nat.digits. The proof adapter matches the frozen recurrence with the pinned Q and then applies the pinned result.",
+        "domains": "The outer coefficient index and the Pell index are natural numbers. Positive exponent indices are embedded into the 5-adic field for division. Representatives lie in the 5-adic integers and residues in ZMod 5.",
+        "evidence": {
+          "audit_sha256": "1666faa9f3f0d8c53146ba117e51365b78b99623c3d215f52796b5d115129f2d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "045e8afc7dae49b03b2baad447b58e7732d2cb66a966a6ac74655aed9d6eec53"
+        },
+        "nonvacuity": "The coefficient series is fixed independently of the witness. There is no antecedent assuming integrality, and the two digit branches are both realized, at n=0 and n=2.",
+        "preparer": "site-publication-618bf2f842ead5702b18f43f23f70c2a5206f4ca",
+        "reviewer": "site-review-iuc_GbBVU8x-V5TMHnc5sMUupUJGu1M0k6Z5R4WR0aA",
+        "source_sha256": "6de19e3007eec13fa47118b4336048c60d1fe887a42a8d289cea5abfe6d55bcc",
+        "target_digest": "e08df74886f85280bad45781328690ab7d764bbbebd042771cc037ec374f3b6f"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "618bf2f842ead5702b18f43f23f70c2a5206f4ca",
         "sha256": "6de19e3007eec13fa47118b4336048c60d1fe887a42a8d289cea5abfe6d55bcc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e08df74886f85280bad45781328690ab7d764bbbebd042771cc037ec374f3b6f"
     }
   }

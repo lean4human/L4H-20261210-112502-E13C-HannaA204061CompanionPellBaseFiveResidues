@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $q_n$ be half the $n$th companion Pell number, so $q_0=q_1=1$ and $q_{n+2}=2q_{n+1}+q_n$ for $n\\geq 0$.",
+      "id": "companion-pell",
+      "lean_fragment": "/-- OEIS A001333, the companion Pell numbers divided by two. -/\ndef a204061Pell : ℕ → ℕ\n  | 0 => 1\n  | 1 => 1\n  | n + 2 => 2 * a204061Pell (n + 1) + a204061Pell n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $a(n)$ by the ordinary generating series\n$$\n\\sum_{n\\geq 0}a(n)x^n=\\exp\\!\\left(\\sum_{k\\geq 1}\\frac{q_k^2}{k}x^k\\right).\n$$",
+      "id": "defining-series",
+      "lean_fragment": "noncomputable def a204061Coeff (n : ℕ) : a204061Q5 :=\n  PowerSeries.coeff n ((PowerSeries.exp a204061Q5).subst\n    (PowerSeries.mk fun k => if k = 0 then 0 else ((a204061Pell k : a204061Q5) ^ 2) / k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponential is evaluated as a formal power series over $\\mathbb{Q}_5$. The exponent has zero coefficient in degree zero. For a coefficient in $\\mathbb{Z}_5$, its residue is its image in $\\mathbb{Z}/5\\mathbb{Z}$.",
+      "id": "padic-context",
+      "lean_fragment": "abbrev a204061Q5 := @Padic 5 ⟨Nat.prime_five⟩\nabbrev a204061Z5 := @PadicInt 5 ⟨Nat.prime_five⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $n\\geq 0$ the coefficient $a(n)$ is a $5$-adic integer.",
+      "id": "integral-coefficient",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ z : a204061Z5, (z : a204061Q5) = a204061Coeff n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its residue modulo $5$ is $1$ if the base-$5$ expansion of $n$ has no digit $2$",
+      "id": "digit-two-absent",
+      "lean_fragment": "    (@PadicInt.toZMod 5 ⟨Nat.prime_five⟩ z) =\n      (if 2 ∈ Nat.digits 5 n then (0 : ZMod 5) else 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $0$ if it has a digit $2$.",
+      "id": "digit-two-present",
+      "lean_fragment": "    (@PadicInt.toZMod 5 ⟨Nat.prime_five⟩ z) =\n      (if 2 ∈ Nat.digits 5 n then (0 : ZMod 5) else 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Index zero belongs to the case with no digit $2$.",
+      "id": "zero-index",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ z : a204061Z5, (z : a204061Q5) = a204061Coeff n ∧\n    (@PadicInt.toZMod 5 ⟨Nat.prime_five⟩ z) =\n      (if 2 ∈ Nat.digits 5 n then (0 : ZMod 5) else 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-618bf2f842ead5702b18f43f23f70c2a5206f4ca",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target defines the formal exponential over the 5-adic field and asserts a 5-adic integral representative with its prescribed residue at every natural index, including zero.",
+      "credit": "Paul D. Hanna’s 2012 OEIS A204061 entry contains the original conjecture. Lien-Hung Su supplied the written argument in the October 29, 2026 comment. TrureTuring supplies the pinned 5-adic formal proof.",
+      "motivation": "The residue of the companion Pell exponential’s ordinary coefficient is determined by whether a single digit appears in the base-five expansion of its index.",
+      "statement": "Let $q_n$ be half the $n$th companion Pell number, so $q_0=q_1=1$ and $q_{n+2}=2q_{n+1}+q_n$ for $n\\geq 0$. Define $a(n)$ by the ordinary generating series\n$$\n\\sum_{n\\geq 0}a(n)x^n=\\exp\\!\\left(\\sum_{k\\geq 1}\\frac{q_k^2}{k}x^k\\right).\n$$\nProve that for every $n\\geq 0$ the coefficient $a(n)$ is a $5$-adic integer. Its residue modulo $5$ is $1$ if the base-$5$ expansion of $n$ has no digit $2$, and $0$ if it has a digit $2$.",
+      "title": "Hanna’s OEIS A204061 conjecture on the companion Pell exponential modulo 5"
+    },
+    "zh": {
+      "contribution": "冻结命题在五进数域上定义形式指数级数，并要求对每个自然数下标存在一个表示该系数的五进整数，同时指定它的模五剩余。下标零也包含在内。",
+      "credit": "原猜想见 Paul D. Hanna 的 OEIS A204061 条目，条目署期为 2012 年。Lien-Hung Su 在 2026 年 10 月 29 日的评论给出书面论证。固定提交中的五进形式证明归于 TrureTuring。",
+      "motivation": "伴随佩尔数平方所定义的形式指数级数，其普通系数的模五剩余只取决于下标的五进制展开是否出现数字二。",
+      "statement": "设 $q_n$ 为第 $n$ 项伴随佩尔数的一半，即 $q_0=q_1=1$，且当 $n\\geq 0$ 时有 $q_{n+2}=2q_{n+1}+q_n$。$a(n)$ 由下列普通生成级数定义。\n$$\n\\sum_{n\\geq 0}a(n)x^n=\\exp\\!\\left(\\sum_{k\\geq 1}\\frac{q_k^2}{k}x^k\\right).\n$$\n证明对每个 $n\\geq 0$，系数 $a(n)$ 都是 $5$ 进整数。若 $n$ 的五进制展开不含数字 $2$，则其模 $5$ 的剩余为 $1$，若含有数字 $2$，则剩余为 $0$。",
+      "title": "Hanna 的 OEIS A204061 伴随佩尔指数级数模 5 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-112502-E13C-HannaA204061CompanionPellBaseFiveResidues",
+  "review_scope": {
+    "boundary_cases": "Zero belongs to the residue-one branch because its digits contain no 2 and the zero-constant exponent gives a(0)=1. Index 2 belongs to the residue-zero branch, matching the displayed coefficient 5.",
+    "correspondence": {
+      "conclusion": "For every index, an integral representative of the defined coefficient exists and reduces to 0 when a base-five digit 2 is present and 1 when it is absent.",
+      "correspondence": "The ordinary rational coefficient is read in the 5-adic field. The canonical reduction on an integral coefficient agrees with ordinary reduction on embedded integers. The Lean existential and conditional preserve the integrality obligation and both distinct residues.",
+      "definitions": "The half-companion Pell sequence has initial values 1, 1 and satisfies the displayed order-two recurrence. The ordinary generating series uses its squares divided by positive indices inside the formal exponential over the 5-adic field.",
+      "hypotheses": "The index is any natural number. The zero constant term is built into the exponent, and the field, integral ring and reduction are fixed at prime 5. No integrality premise occurs in the target.",
+      "reviewer": "site-review-iuc_GbBVU8x-V5TMHnc5sMUupUJGu1M0k6Z5R4WR0aA",
+      "scope": "The target is the first COMMENTS conjecture in its frozen 5-adic reading. EXAMPLE’s decimal last-digit assertion requires additional integer and parity information and is recorded separately. Its leading-digit block is a dependent observation.",
+      "source_statement": "OEIS A204061 first COMMENTS paragraph states residue 1 exactly when digit 2 is absent in base five and residue 0 otherwise. NAME, OFFSET, EXAMPLE and the first PARI definition fix the sequence and its indexing."
+    },
+    "dependencies": "The target uses Mathlib formal power series, Padic and PadicInt at 5, the canonical residue map and Nat.digits. The proof adapter matches the frozen recurrence with the pinned Q and then applies the pinned result.",
+    "domains": "The outer coefficient index and the Pell index are natural numbers. Positive exponent indices are embedded into the 5-adic field for division. Representatives lie in the 5-adic integers and residues in ZMod 5.",
+    "nonvacuity": "The coefficient series is fixed independently of the witness. There is no antecedent assuming integrality, and the two digit branches are both realized, at n=0 and n=2.",
+    "preparer": "site-publication-618bf2f842ead5702b18f43f23f70c2a5206f4ca",
+    "reviewer": "site-review-iuc_GbBVU8x-V5TMHnc5sMUupUJGu1M0k6Z5R4WR0aA",
+    "source_sha256": "6de19e3007eec13fa47118b4336048c60d1fe887a42a8d289cea5abfe6d55bcc",
+    "target_digest": "e08df74886f85280bad45781328690ab7d764bbbebd042771cc037ec374f3b6f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A204061, first COMMENTS (%C) paragraph. NAME (%N), OFFSET (%O), and EXAMPLE (%e) give the defining series and the indexing from zero.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna’s A204061 entry poses the congruence as a conjecture. Lien-Hung Su gave a coefficient-comparison proof in the October 29, 2026 OEIS comment, using the closed form displayed in FORMULA. The pinned TrureTuring declaration proves the digit rule for every natural index and constructs a 5-adic integral representative of each coefficient.",
+    "revision": "618bf2f842ead5702b18f43f23f70c2a5206f4ca",
+    "sha256": "6de19e3007eec13fa47118b4336048c60d1fe887a42a8d289cea5abfe6d55bcc"
+  },
+  "source_digest": "6de19e3007eec13fa47118b4336048c60d1fe887a42a8d289cea5abfe6d55bcc",
+  "sources": {
+    "README.md": {
+      "sha256": "6de19e3007eec13fa47118b4336048c60d1fe887a42a8d289cea5abfe6d55bcc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Exp\nimport Mathlib.RingTheory.PowerSeries.Substitution\nimport Mathlib.NumberTheory.Padics.MahlerBasis\n\nopen scoped Classical\n\nabbrev a204061Q5 := @Padic 5 ⟨Nat.prime_five⟩\nabbrev a204061Z5 := @PadicInt 5 ⟨Nat.prime_five⟩\n\n/-- OEIS A001333, the companion Pell numbers divided by two. -/\ndef a204061Pell : ℕ → ℕ\n  | 0 => 1\n  | 1 => 1\n  | n + 2 => 2 * a204061Pell (n + 1) + a204061Pell n\n\n/-- Coefficients of the formal exponential defining OEIS A204061. -/\nnoncomputable def a204061Coeff (n : ℕ) : a204061Q5 :=\n  PowerSeries.coeff n ((PowerSeries.exp a204061Q5).subst\n    (PowerSeries.mk fun k => if k = 0 then 0 else ((a204061Pell k : a204061Q5) ^ 2) / k))\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ z : a204061Z5, (z : a204061Q5) = a204061Coeff n ∧\n    (@PadicInt.toZMod 5 ⟨Nat.prime_five⟩ z) =\n      (if 2 ∈ Nat.digits 5 n then (0 : ZMod 5) else 1)\n",
+    "state": "preparing",
+    "target_digest": "e08df74886f85280bad45781328690ab7d764bbbebd042771cc037ec374f3b6f"
+  },
+  "target_id": "proposition"
+}
