@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The initial values are assigned at indices 0 and 1. At n=0 the recursive branch gives q₂=3, matching EXAMPLE.",
+      "clause": "companion-pell",
+      "conclusion": "The natural-number definition a204061Pell has precisely the branches q₀=q₁=1 and qₙ₊₂=2qₙ₊₁+qₙ.",
+      "definitions": "A001333 is A002203 divided by two in NAME. The first PARI program has generating function (1−x)/(1−2x−x²), which gives the displayed initial values and recurrence.",
+      "dependencies": "The recurrence is fixed before forming the exponent coefficients. Its values are cast into the 5-adic field only in a204061Coeff.",
+      "hypotheses": "There is no assumption on a separate input sequence. The two initial values and the recurrence determine it.",
+      "nonvacuity": "The initial values and recurrence give a value at each natural index by recursion, beginning 1, 1, 3, 7.",
+      "quantifiers": "The defining sequence has natural-number indices and values. The recurrence is specified for every natural n.",
+      "scope_and_credit": "Hanna’s OEIS entry fixes the half-companion Pell weights. The separately pinned TrureTuring declaration Q uses the same indexing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit zero branch avoids a denominator at k=0. The k=1 term is x and the coefficient a(0) is 1 as in EXAMPLE.",
+      "clause": "defining-series",
+      "conclusion": "Substituting the exponent series G into PowerSeries.exp gives exp(G), the ordinary generating series displayed in the frozen statement.",
+      "definitions": "PowerSeries.coeff n takes the ordinary coefficient. The exponent at positive k has square of the cast Pell weight divided by k.",
+      "dependencies": "The definition uses the fixed Pell recurrence, the 5-adic field, Mathlib PowerSeries.mk, formal exp, subst and coeff.",
+      "hypotheses": "The k=0 branch of PowerSeries.mk specifies constant coefficient zero, so the formal substitution uses an inner series of zero constant coefficient.",
+      "nonvacuity": "Each resulting coefficient uses finitely many terms of the formal exponential because the substituted series has zero constant coefficient.",
+      "quantifiers": "The outer coefficient index n ranges over naturals beginning at zero. The exponent uses each positive integer k.",
+      "scope_and_credit": "The defining series is from OEIS NAME and EXAMPLE. The target writes its coefficients after extending the rational series to the 5-adic field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent handles degree zero explicitly and the integral representative of a(0)=1 has residue 1.",
+      "clause": "padic-context",
+      "conclusion": "The coercion takes the integral representative to the coefficient in the field and its residue belongs to the ordinary residue ring modulo 5.",
+      "definitions": "The abbreviations are Padic and PadicInt at prime 5. PadicInt.toZMod maps the integral representative to ZMod 5.",
+      "dependencies": "The scalar types use Mathlib’s Padic and PadicInt. The reduction is the existing PadicInt.toZMod for prime 5.",
+      "hypotheses": "The exponent’s constant coefficient is set to zero by construction. Integrality of a(n) is asserted by the target.",
+      "nonvacuity": "The prime is witnessed by Nat.prime_five and the coefficient is fixed before taking a representative. The existence requirement is substantive.",
+      "quantifiers": "For each natural coefficient index, the chosen representative lies in PadicInt at the same fixed prime 5.",
+      "scope_and_credit": "The 5-adic ambient field and residue map are the frozen interpretation of the OEIS congruence. TrureTuring uses this same interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is included. Its formal coefficient is 1 and the witness is the 5-adic integer 1.",
+      "clause": "integral-coefficient",
+      "conclusion": "The first conjunct identifies a 5-adic integral representative of the very coefficient whose residue is fixed by the second conjunct.",
+      "definitions": "Membership in the ring of 5-adic integers is represented by existence of z whose coercion equals a204061Coeff n.",
+      "dependencies": "The witness uses the PadicInt coercion into Padic for the same prime. The power series supplies the coefficient independently.",
+      "hypotheses": "The coefficient is defined by the Pell-square exponential. No residue condition or integrality of the coefficient is assumed.",
+      "nonvacuity": "For every coefficient the witness must have a prescribed image in the field. Selecting an unrelated integral residue is insufficient.",
+      "quantifiers": "For every n : ℕ there exists an index-dependent witness z : a204061Z5. No uniform witness is required.",
+      "scope_and_credit": "This is the integrality obligation for the frozen 5-adic reading of Hanna’s congruence, established by the pinned TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero has no digit 2 whether represented by an empty digit list or conventionally written with the single digit 0.",
+      "clause": "digit-two-absent",
+      "conclusion": "The else branch requires residue 1 in ZMod 5, on the same integral representative as the one equated with the coefficient.",
+      "definitions": "Nat.digits 5 n gives the base-five digits and the test is membership of 2. Its order is immaterial for membership.",
+      "dependencies": "The clause uses Nat.digits and PadicInt.toZMod with the coefficient witness from the integrality clause.",
+      "hypotheses": "The else branch is selected exactly by absence of digit 2. This case selection introduces no restriction on the universal n.",
+      "nonvacuity": "The no-2 branch occurs already at n=0 and n=1. Also 0 and 1 are distinct in ZMod 5, giving the converse direction together with the other branch.",
+      "quantifiers": "For every natural n, the no-2 case applies whenever digit 2 is absent from the base-five digit list of that index.",
+      "scope_and_credit": "This is the residue-one branch of the first OEIS COMMENTS paragraph. The pinned result covers the full all-index branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first positive index with digit 2 is n=2. The EXAMPLE lists a(2)=5, whose residue is zero.",
+      "clause": "digit-two-present",
+      "conclusion": "The then branch is the value 0 in ZMod 5, and both branches together give exactly the stated iff for residue 1.",
+      "definitions": "The test 2 ∈ Nat.digits 5 n uses all digits of n. It is independent of where the digit appears.",
+      "dependencies": "The membership test uses Nat.digits, while the residue is of the same witness identified by the field coercion equality.",
+      "hypotheses": "Digit membership selects the then branch of the conditional. No hypothesis about parity or a decimal representation is added.",
+      "nonvacuity": "The containing-2 branch is realized at n=2. Because 0 and 1 are distinct modulo 5 it complements the absent-digit branch.",
+      "quantifiers": "Every natural n whose base-five digit list contains 2 is covered, including indices with an internal digit 2.",
+      "scope_and_credit": "Hanna’s first COMMENTS paragraph asserts the zero residue. Su’s later comment gives the written digit-rule argument. The decimal last digit uses additional parity information.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "OFFSET is 0,3 and the first EXAMPLE displayed coefficient is 1, agreeing with the zero-index specialization.",
+      "clause": "zero-index",
+      "conclusion": "At n=0 the exponential coefficient and its integral representative are 1, so the target chooses residue 1.",
+      "definitions": "The exponent has constant coefficient zero. The base-five representation of zero contributes no digit 2.",
+      "dependencies": "The zero branch of PowerSeries.mk and the constant term of formal exp identify a(0). Nat.digits determines its digit case.",
+      "hypotheses": "The zero index uses the same coefficient definition as positive indices. Only the exponent’s internal k=0 term is set to zero.",
+      "nonvacuity": "The constant coefficient is a required instance of the universal statement and the finite examples do not exhaust its domain.",
+      "quantifiers": "The universal natural index in wishpool_target_prop includes n=0 without any positivity premise.",
+      "scope_and_credit": "OEIS OFFSET and EXAMPLE establish this indexing. The pinned TrureTuring result takes an arbitrary natural n and applies at zero.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "045e8afc7dae49b03b2baad447b58e7732d2cb66a966a6ac74655aed9d6eec53",
+  "repository": "lean4human/L4H-20261210-112502-E13C-HannaA204061CompanionPellBaseFiveResidues",
+  "reviewer_operation": "site-review-iuc_GbBVU8x-V5TMHnc5sMUupUJGu1M0k6Z5R4WR0aA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the entire first COMMENTS conjecture as frozen, including the half-companion Pell recurrence and its two initial values, the ordinary formal exponential with positive exponent indices, the 5-adic field and residue convention, coefficient integrality, both values of the digit conditional and the zero index fixed by OFFSET. The later Su comment records the written solution. The independent decimal last-digit observation in EXAMPLE needs integer coefficients and parity and has its own source coordinates. The leading-digit-two block follows from the two observations together and adds no independent obligation to this target.",
+  "source_digest": "6de19e3007eec13fa47118b4336048c60d1fe887a42a8d289cea5abfe6d55bcc",
+  "target_id": "proposition"
+}
