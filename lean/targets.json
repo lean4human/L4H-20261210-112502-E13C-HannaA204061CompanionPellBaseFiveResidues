@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-112502-E13C-HannaA204061CompanionPellBaseFiveResidues",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $q_n$ be half the $n$th companion Pell number, so $q_0=q_1=1$ and $q_{n+2}=2q_{n+1}+q_n$ for $n\\geq 0$. Define $a(n)$ by the ordinary generating series\n$$\n\\sum_{n\\geq 0}a(n)x^n=\\exp\\!\\left(\\sum_{k\\geq 1}\\frac{q_k^2}{k}x^k\\right).\n$$\nProve that for every $n\\geq 0$ the coefficient $a(n)$ is a $5$-adic integer. Its residue modulo $5$ is $1$ if the base-$5$ expansion of $n$ has no digit $2$, and $0$ if it has a digit $2$.",
+          "title": "Hanna’s OEIS A204061 conjecture on the companion Pell exponential modulo 5",
+          "value": "The residue of a coefficient of the Pell-square exponential can be read directly from the base-five digits of its index."
+        },
+        "zh": {
+          "statement": "设 $q_n$ 为第 $n$ 项伴随佩尔数的一半，即 $q_0=q_1=1$，且当 $n\\geq 0$ 时有 $q_{n+2}=2q_{n+1}+q_n$。$a(n)$ 由下列普通生成级数定义。\n$$\n\\sum_{n\\geq 0}a(n)x^n=\\exp\\!\\left(\\sum_{k\\geq 1}\\frac{q_k^2}{k}x^k\\right).\n$$\n证明对每个 $n\\geq 0$，系数 $a(n)$ 都是 $5$ 进整数。若 $n$ 的五进制展开不含数字 $2$，则其模 $5$ 的剩余为 $1$，若含有数字 $2$，则剩余为 $0$。",
+          "title": "Hanna 的 OEIS A204061 伴随佩尔指数级数模 5 猜想",
+          "value": "佩尔数平方所定义的指数级数，其系数的模 5 剩余可以直接从下标的五进制数字读出。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A204061, first COMMENTS (%C) paragraph. NAME (%N), OFFSET (%O), and EXAMPLE (%e) give the defining series and the indexing from zero.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna’s A204061 entry poses the congruence as a conjecture. Lien-Hung Su gave a coefficient-comparison proof in the October 29, 2026 OEIS comment, using the closed form displayed in FORMULA. The pinned TrureTuring declaration proves the digit rule for every natural index and constructs a 5-adic integral representative of each coefficient.",
+        "revision": "618bf2f842ead5702b18f43f23f70c2a5206f4ca",
+        "sha256": "6de19e3007eec13fa47118b4336048c60d1fe887a42a8d289cea5abfe6d55bcc"
+      },
+      "state": "preparing",
+      "target_digest": "e08df74886f85280bad45781328690ab7d764bbbebd042771cc037ec374f3b6f"
+    }
+  }
 }
